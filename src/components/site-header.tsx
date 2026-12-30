@@ -1,48 +1,91 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import type { Dictionary } from "@/content/ui";
+import { locales, to, type Locale } from "@/lib/i18n";
+import { saveLanguage } from "@/lib/consent";
+import { Pill } from "./pill";
 
-export function SiteHeader() {
+type Labels = Pick<Dictionary, "nav" | "menu" | "close" | "langLabel">;
+
+export function SiteHeader({ lang, t }: { lang: Locale; t: Labels }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const rest = pathname.replace(/^\/(fr|en)(?=\/|$)/, "");
+
+  const links = [
+    { href: "/services", label: t.nav.services },
+    { href: "/projects", label: t.nav.projects },
+    { href: "/labs", label: t.nav.labs },
+    { href: "/studio", label: t.nav.studio },
+  ];
+  const current = (href: string) => (rest.startsWith(href) ? "page" : undefined);
+
   return (
-    <header className="min-h-screen flex flex-col justify-center px-8 md:px-16 relative bg-[#161616] overflow-hidden pt-24 md:pt-28">
-      <div className="absolute inset-0 bg-[url('/assets/images/hero-bg.jpg')] bg-cover bg-center"></div>
-      <div className="absolute inset-0 bg-linear-to-b from-[#161616]/60 to-[#161616]/80"></div>
-      <motion.div
-        className="max-w-300 mx-auto w-full flex flex-col gap-4 relative z-10"
-        initial={{ opacity: 0, y: 32 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: [0.25, 1, 0.5, 1] }}
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <h1 className="text-[clamp(4rem,7vw,6.5rem)] font-['EKBaumerHeadline',sans-serif] font-bold italic leading-none tracking-tight mt-8 -ml-1">
-          Votre studio{" "}
-          <span className="font-['PMingLiU',serif] font-normal not-italic inline-block -translate-y-2">
-            créatif
-          </span>
-        </h1>
-        <h2 className="font-['EKBaumerHeadline',sans-serif] font-medium text-3xl mt-20 -mb-2 text-white">
-          Votre studio créatif nouvelle génération
-        </h2>
-        <p className="max-w-150 text-[1.1rem] text-[#e3e3e3]">
-          Design, technologie et innovation réunis pour construire des
-          expériences numériques uniques.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-6 mt-10">
-          <a
-            href="https://calendly.com/dripcodestudio/30min"
-            target="_blank"
-            className="inline-flex items-center justify-center px-10 py-4 font-bold text-sm uppercase tracking-[0.15em] rounded-full transition-all duration-300 bg-[#ED5B53] text-white border border-[#ED5B53] hover:bg-transparent hover:text-[#ED5B53] hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(237,91,83,0.3)]"
-          >
-            Prendre rendez-vous
-          </a>
-          <a
-            href="#portfolio"
-            className="inline-flex items-center justify-center px-10 py-4 font-bold text-sm uppercase tracking-[0.15em] rounded-full transition-all duration-300 bg-transparent text-white border border-[#ED5B53] hover:bg-[#ED5B53]/10 hover:border-[#ED5B53] hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(237,91,83,0.15)]"
-          >
-            Portfolio
-          </a>
+    <header className="gutter">
+      <nav className="wrap flex items-center justify-between gap-5 py-3.5" aria-label="Navigation">
+        <Link href={to(lang)} aria-label="DripCode Studio" className="flex-none" onClick={() => setOpen(false)}>
+          <Image src="/logo.svg" alt="" width={104} height={66} className="h-[66px] w-auto" preload unoptimized />
+        </Link>
+
+        <div className="site-nav">
+          {links.map((link) => (
+            <Link key={link.href} href={to(lang, link.href)} aria-current={current(link.href)} className="link">
+              {link.label}
+            </Link>
+          ))}
         </div>
-      </motion.div>
+
+        <div className="flex items-center gap-3.5">
+          <div className="flex" role="group" aria-label={t.langLabel}>
+            {locales.map((l) => (
+              <Link
+                key={l}
+                href={to(l, rest)}
+                hrefLang={l}
+                lang={l}
+                aria-label={l === "fr" ? "Français" : "English"}
+                aria-current={l === lang ? "true" : undefined}
+                className="lang"
+                onClick={() => saveLanguage(l)}
+              >
+                {l.toUpperCase()}
+              </Link>
+            ))}
+          </div>
+          <Pill href={to(lang, "/contact")} className="only-wide">
+            {t.nav.contact}
+          </Pill>
+          <button
+            type="button"
+            className="pill-plain only-narrow"
+            aria-expanded={open}
+            aria-controls="menu"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? t.close : t.menu}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <nav id="menu" aria-label={t.menu} className="only-narrow border-t border-line pt-2 pb-6">
+          {[...links, { href: "/contact", label: t.nav.contact }].map((link) => (
+            <Link
+              key={link.href}
+              href={to(lang, link.href)}
+              aria-current={current(link.href)}
+              onClick={() => setOpen(false)}
+              className="block py-2.5 text-[28px] font-medium tracking-[-0.02em]"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
