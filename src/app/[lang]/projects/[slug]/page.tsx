@@ -51,6 +51,9 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             {t.visitSite}
           </Pill>
         )}
+        {project.kind === "product" && !project.live && (
+          <p className="rounded-full bg-mist px-5 py-2.5 text-base font-semibold">{p.notOnline}</p>
+        )}
       </PageIntro>
 
       <section className="px-[clamp(12px,1.6vw,20px)]">

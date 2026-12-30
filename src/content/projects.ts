@@ -91,11 +91,11 @@ export const projects: Project[] = [
     kind: "product",
     year: "2026",
     tint: "#dcd8f5",
-    status: { fr: "En développement", en: "In development" },
+    status: { fr: "En cours de production", en: "In development" },
     sector: { fr: "Productivité étudiante", en: "Student productivity" },
     pitch: {
-      fr: "Timora aide les étudiants à planifier leurs cours, leurs travaux et leurs examens, avec un assistant IA qui s’adapte à leur semaine.",
-      en: "Timora helps students plan their courses, assignments and exams, with an AI assistant that adapts to their week.",
+      fr: "Timora aidera les étudiants à planifier leurs cours, leurs travaux et leurs examens, avec un assistant IA qui s’adapte à leur semaine.",
+      en: "Timora will help students plan their courses, assignments and exams, with an AI assistant that adapts to their week.",
     },
     role: [
       { fr: "Identité visuelle", en: "Visual identity" },
@@ -103,8 +103,8 @@ export const projects: Project[] = [
       { fr: "Développement", en: "Development" },
     ],
     context: {
-      fr: "Entre les horaires, les remises et les examens, un étudiant jongle avec un calendrier, une liste de tâches et plusieurs plateformes. Timora réunit tout au même endroit et aide à décider quoi faire maintenant.",
-      en: "Between timetables, deadlines and exams, a student juggles a calendar, a task list and several platforms. Timora brings it all together and helps decide what to do now.",
+      fr: "Entre les horaires, les remises et les examens, un étudiant jongle avec un calendrier, une liste de tâches et plusieurs plateformes. Timora réunira tout au même endroit et aidera à décider quoi faire maintenant.",
+      en: "Between timetables, deadlines and exams, a student juggles a calendar, a task list and several platforms. Timora will bring it all together and help decide what to do now.",
     },
     approach: {
       fr: "L’interface reste calme : beaucoup d’air, une seule couleur d’accent et une action claire par écran. L’assistant propose un planning, mais rien n’entre dans le calendrier sans l’accord de l’étudiant.",

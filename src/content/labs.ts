@@ -55,8 +55,8 @@ export const labs: Lab[] = [
     status: "soon",
     tag: productivity,
     text: {
-      fr: "Le calendrier et le planning des étudiants. C’est devenu un vrai produit du studio.",
-      en: "The calendar and planner for students. It has grown into a real studio product.",
+      fr: "Le calendrier et le planning des étudiants. En cours de production, pas encore en ligne.",
+      en: "The calendar and planner for students. In development, not online yet.",
     },
     project: "timora",
   },
