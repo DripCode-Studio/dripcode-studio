@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
+import { BackToTop } from "@/components/back-to-top";
 import { ConsentBanner } from "@/components/consent-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -49,6 +50,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <SiteHeader lang={lang} t={{ nav: t.nav, menu: t.menu, close: t.close, langLabel: t.langLabel }} />
         <main id="content">{children}</main>
         <SiteFooter lang={lang} />
+        <BackToTop label={t.backToTop} />
         <ConsentBanner
           lang={lang}
           t={{ title, text, policy, accept, refuse, customize, save, necessary, audience, embeds, embedLoad }}
