@@ -42,7 +42,7 @@ Every page exists under `/fr` and `/en`. A visitor without a language in the add
 | Path | Page |
 | --- | --- |
 | `/` | Home |
-| `/services` | Services, with one page for each |
+| `/services` | Services, with one page for each, and three more for AI |
 | `/projects` | Projects, with a case study for each |
 | `/labs` | Our own experiments and tools |
 | `/studio` | About the studio |

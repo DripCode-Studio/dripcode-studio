@@ -8,19 +8,34 @@ export type ServiceIcon =
   | "web"
   | "app"
   | "security"
-  | "hosting";
+  | "hosting"
+  | "ai"
+  | "llm"
+  | "agent"
+  | "knowledge";
+
+export interface Example {
+  title: Text;
+  steps: { title: Text; text: Text }[];
+}
 
 export interface Service {
   slug: string;
-  side: "drip" | "code";
+  /** AI stands on its own, next to Drip and Code. */
+  side: "drip" | "code" | "ai";
   icon: ServiceIcon;
   title: Text;
   short: Text;
   lead: Text;
   includes: { title: Text; text: Text }[];
+  /** A concrete case, told step by step. */
+  example?: Example;
   /** Slugs of projects where this service can be seen. */
   projects: string[];
 }
+
+/** Pastel ground of each family. */
+export const sideTints: Record<Service["side"], string> = { drip: "#f6d5cf", code: "#c9dbf6", ai: "#f4e3ae" };
 
 export const services: Service[] = [
   {
@@ -190,6 +205,37 @@ export const services: Service[] = [
       { title: { fr: "Suivi", en: "Follow-up" }, text: { fr: "Un contact direct quand quelque chose ne va pas.", en: "A direct contact when something goes wrong." } },
     ],
     projects: ["morrow-coffee-co", "aurelia-estates"],
+  },
+  {
+    slug: "ai-automation",
+    side: "ai",
+    icon: "ai",
+    title: { fr: "Intégration IA et automatisation", en: "AI integration and automation" },
+    short: {
+      fr: "On relie les modèles de langage à vos outils, on construit des agents IA et on automatise les tâches qui reviennent chaque semaine.",
+      en: "We connect language models to your tools, build AI agents and automate the tasks that come back every week.",
+    },
+    lead: {
+      fr: "Rendez vos logiciels plus intelligents. OpenAI, Claude ou Gemini dans votre application, ou un outil construit pour vous : on part d’un travail précis à simplifier, puis on choisit la technologie.",
+      en: "Make your software smarter. OpenAI, Claude or Gemini inside your application, or a tool built for you: we start from a specific job to simplify, then choose the technology.",
+    },
+    includes: [
+      { title: { fr: "Intégration de LLM", en: "LLM integration" }, text: { fr: "Des modèles d’IA dans vos applications existantes.", en: "AI models inside your existing applications." } },
+      { title: { fr: "Agents IA", en: "AI agents" }, text: { fr: "Des agents qui exécutent des tâches dans vos outils.", en: "Agents that carry out tasks in your tools." } },
+      { title: { fr: "Automatisation", en: "Automation" }, text: { fr: "Vos processus répétitifs, pris en charge du début à la fin.", en: "Your repetitive processes, handled from start to finish." } },
+      { title: { fr: "Systèmes RAG", en: "RAG systems" }, text: { fr: "Posez vos questions à vos propres documents.", en: "Ask questions of your own documents." } },
+      { title: { fr: "Applications IA", en: "AI applications" }, text: { fr: "Un logiciel sur mesure, pensé autour de l’IA.", en: "Custom software, designed around AI." } },
+    ],
+    example: {
+      title: { fr: "Un exemple : vos factures fournisseurs", en: "An example: your supplier invoices" },
+      steps: [
+        { title: { fr: "Elle arrive", en: "It arrives" }, text: { fr: "Une facture tombe dans votre boîte mail. L’agent la repère.", en: "An invoice lands in your inbox. The agent spots it." } },
+        { title: { fr: "L’agent lit", en: "The agent reads" }, text: { fr: "Il relève le fournisseur, le montant et l’échéance.", en: "It picks out the supplier, the amount and the due date." } },
+        { title: { fr: "Vous validez", en: "You approve" }, text: { fr: "Une personne vérifie et accepte, ou corrige.", en: "Someone on your team checks it, then accepts or corrects it." } },
+        { title: { fr: "C’est classé", en: "It’s filed" }, text: { fr: "La facture rejoint votre outil comptable et le rapport du mois.", en: "The invoice goes to your accounting tool and the monthly report." } },
+      ],
+    },
+    projects: ["timora"],
   },
 ];
 

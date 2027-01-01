@@ -4,10 +4,11 @@ import { Crumb } from "@/components/crumb";
 import { Pill } from "@/components/pill";
 import { JoinedCards, PageIntro } from "@/components/sections";
 import { ServiceCard } from "@/components/service-cards";
-import { ServiceIcon } from "@/components/service-icon";
+import { AiTopicCard, DetailRows, ExampleSteps, LeadPanel } from "@/components/service-parts";
 import { WorkGrid } from "@/components/work-card";
+import { aiTopics } from "@/content/ai";
 import { pickProjects } from "@/content/projects";
-import { getService, services } from "@/content/services";
+import { getService, services, sideTints } from "@/content/services";
 import { getDictionary } from "@/content/ui";
 import { hasLocale, to } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -31,7 +32,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
   if (!hasLocale(lang) || !service) notFound();
   const t = getDictionary(lang);
   const projects = pickProjects(service.projects);
-  const others = services.filter((s) => s.side === service.side && s.slug !== slug);
+  const others = services.filter((s) => s.side === (service.side === "ai" ? "code" : service.side) && s.slug !== slug).slice(0, 3);
 
   return (
     <>
@@ -45,24 +46,35 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </Pill>
       </PageIntro>
 
-      <section className="section-flush">
-        <div className="wrap stack">
-          <div
-            className="flex flex-col justify-between gap-16 rounded-[28px] p-[clamp(24px,4vw,56px)] min-[860px]:min-h-[380px]"
-            style={{ background: service.side === "drip" ? "#f6d5cf" : "#c9dbf6" }}
-          >
-            <ServiceIcon name={service.icon} size={56} />
-            <p className="h3 max-w-[900px] leading-[1.3]!">{service.lead[lang]}</p>
-          </div>
-        </div>
-      </section>
+      <LeadPanel icon={service.icon} tint={sideTints[service.side]}>
+        {service.lead[lang]}
+      </LeadPanel>
 
       <section className="section-flush">
         <div className="wrap stack">
           <h2 className="h2">{t.services.includes}</h2>
-          <JoinedCards items={service.includes.map((i) => ({ title: i.title[lang], text: i.text[lang] }))} />
+          {service.side === "ai" ? (
+            <DetailRows items={service.includes} lang={lang} />
+          ) : (
+            <JoinedCards items={service.includes.map((i) => ({ title: i.title[lang], text: i.text[lang] }))} />
+          )}
         </div>
       </section>
+
+      {service.side === "ai" && (
+        <section className="section mb-(--section) bg-mist">
+          <div className="wrap stack">
+            <h2 className="h2">{t.services.capabilities}</h2>
+            <div className="grid gap-4 min-[860px]:grid-cols-3">
+              {aiTopics.map((topic) => (
+                <AiTopicCard key={topic.slug} topic={topic} lang={lang} cta={t.learnMore} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {service.example && <ExampleSteps example={service.example} lang={lang} />}
 
       {projects.length > 0 && (
         <section className="section-flush">
