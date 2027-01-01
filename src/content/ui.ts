@@ -18,7 +18,7 @@ const fr = {
 
   meta: {
     home: { title: "DripCode Studio, studio de design et de développement", text: "Identité visuelle, design et développement réunis dans un studio à distance entre le Canada et la Belgique." },
-    services: { title: "Services", text: "Identité visuelle, direction artistique, motion, sites web, applications, cybersécurité et hébergement." },
+    services: { title: "Services", text: "Identité visuelle, direction artistique, motion, sites web, applications, cybersécurité, hébergement, intégration IA et automatisation." },
     projects: { title: "Projets", text: "Kamap, Timora et les sites conçus par DripCode Studio pour la construction, l’immobilier, la restauration, le sport, la santé et le voyage." },
     labs: { title: "Labs", text: "Les applications que le studio construit pour apprendre, essayer et s’amuser." },
     studio: { title: "Studio", text: "Deux fondateurs, une équipe à distance entre le Canada et la Belgique, et des studios créatifs en préparation." },
@@ -34,7 +34,8 @@ const fr = {
     drip: "Direction artistique, graphisme et productions audiovisuelles.",
     code: "Développement fullstack, solutions SaaS et cybersécurité.",
   },
-  homeServices: "Une équipe pour la marque et pour le code",
+  aiName: "IA",
+  homeServices: "Une équipe pour la marque, le code et l’IA",
   homeProducts: "Kamap et Timora, nos deux projets du moment",
   kamap: { title: "La carte interactive du sport", cta: "Visiter kamap.be", list: ["Recherche filtrée par sport et par besoin", "Avis et notes sur chaque lieu", "Des spots certifiés par les Nomades"] },
   timora: { title: "Votre vie académique, organisée", list: ["Planning intelligent selon vos disponibilités", "Assistant d’étude en langage naturel", "Sessions de concentration et suivi"] },
@@ -73,9 +74,12 @@ const fr = {
   },
 
   services: {
-    title: "Huit services, un seul studio",
+    title: "Neuf services, un seul studio",
     lead: "Prenez-en un seul ou confiez-nous tout le projet. Les mêmes personnes suivent votre marque et votre produit du début à la fin.",
     includes: "Ce que ça comprend",
+    capabilities: "Ce qu’on sait construire",
+    allAi: "Intégration IA et automatisation",
+    otherAi: "Nos autres solutions IA",
     seen: "À voir dans nos projets",
     others: "Autres services",
   },
@@ -200,7 +204,7 @@ const en: Dictionary = {
 
   meta: {
     home: { title: "DripCode Studio, design and development studio", text: "Visual identity, design and development in one remote studio between Canada and Belgium." },
-    services: { title: "Services", text: "Visual identity, art direction, motion, websites, applications, cybersecurity and hosting." },
+    services: { title: "Services", text: "Visual identity, art direction, motion, websites, applications, cybersecurity, hosting, AI integration and automation." },
     projects: { title: "Projects", text: "Kamap, Timora and the websites DripCode Studio designed for construction, real estate, restaurants, sport, health and travel." },
     labs: { title: "Labs", text: "The apps the studio builds to learn, experiment and have fun." },
     studio: { title: "Studio", text: "Two founders, a remote team between Canada and Belgium, and creative studios in the making." },
@@ -216,7 +220,8 @@ const en: Dictionary = {
     drip: "Art direction, graphic design and audiovisual production.",
     code: "Full-stack development, SaaS and cybersecurity.",
   },
-  homeServices: "One team for the brand and the code",
+  aiName: "AI",
+  homeServices: "One team for the brand, the code and AI",
   homeProducts: "Kamap and Timora, our two current projects",
   kamap: { title: "The interactive sports map", cta: "Visit kamap.be", list: ["Search filtered by sport and by need", "Ratings and reviews for each place", "Spots certified by the Nomades"] },
   timora: { title: "Your academic life, organized", list: ["Smart scheduling around your availability", "Study assistant in natural language", "Focus sessions and progress tracking"] },
@@ -255,9 +260,12 @@ const en: Dictionary = {
   },
 
   services: {
-    title: "Eight services, one studio",
+    title: "Nine services, one studio",
     lead: "Pick a single one or hand us the whole project. The same people follow your brand and your product from start to finish.",
     includes: "What it includes",
+    capabilities: "What we can build",
+    allAi: "AI integration and automation",
+    otherAi: "Our other AI solutions",
     seen: "Seen in our projects",
     others: "Other services",
   },

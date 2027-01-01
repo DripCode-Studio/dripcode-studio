@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { aiPath, aiTopics } from "@/content/ai";
 import { legalPages } from "@/content/legal";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/services",
     ...services.map((s) => `/services/${s.slug}`),
+    ...aiTopics.map((t) => `${aiPath}/${t.slug}`),
     "/projects",
     ...projects.map((p) => `/projects/${p.slug}`),
     "/labs",

@@ -10,7 +10,7 @@ import { Pill } from "./pill";
 
 export function SiteFooter({ lang }: { lang: Locale }) {
   const t = getDictionary(lang);
-  const footerServices = ["visual-identity", "websites", "web-apps", "cybersecurity"];
+  const footerServices = ["visual-identity", "websites", "web-apps", "cybersecurity", "ai-automation"];
 
   const columns = [
     {
